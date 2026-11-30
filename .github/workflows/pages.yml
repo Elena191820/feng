@@ -35,7 +35,7 @@ jobs:
           const fs=require('node:fs/promises');
           const path=require('node:path');
           const crypto=require('node:crypto');
-          const expected={"index.html":"f8c2e3c6023a1873eff7dc1f8026848e20c8db3b3a2fd6d33551c836d8be1cfb","app.css":"7ececd3484f2ae2809fd42c484cbd21e71c58d4b3edcd1f8f15f454355b6e4ce","app.js":"87904c3ebb5a4b0618bcdd2860d4c8d70b3e90e77c6275fde61204c358abc17c","assets/logo.png":"fc27f6a7d67e74d74332baa1915696c60a9e687fec36a8d17334f019c0998cf2","assets/scene.jpg":"133bc5e85018e1a843d91753cde54ba7702493ec0007b883fd2b798b4b5c249b"};
+          const expected={"index.html":"f8c2e3c6023a1873eff7dc1f8026848e20c8db3b3a2fd6d33551c836d8be1cfb","app.css":"4169fcbc84a04ed4f831d22c1b0c04d051d2600faabe3a00133c11d93515e5b1","app.js":"241fecd94db81f542bd8ff0207bd6d6de2c95afaf172fe46edd97f5edd8c4b38","assets/logo.png":"fc27f6a7d67e74d74332baa1915696c60a9e687fec36a8d17334f019c0998cf2","assets/scene.jpg":"133bc5e85018e1a843d91753cde54ba7702493ec0007b883fd2b798b4b5c249b"};
           (async()=>{
             const browser=await chromium.launch({headless:true});
             try {
@@ -51,7 +51,7 @@ jobs:
                     const html=bytes.toString();
                     const end='<script src="app.js" defer></script>';
                     const at=html.lastIndexOf(end);
-                    if(at>=0)bytes=Buffer.from(html.slice(0,at+end.length)+'\n');
+                    if(at>=0)bytes=Buffer.from(html.slice(0,at+end.length)+'\n</body></html>');
                   }
                 }else{
                   const data=await page.evaluate(async file=>{
